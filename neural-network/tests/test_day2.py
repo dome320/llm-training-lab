@@ -1,5 +1,6 @@
 import numpy as np
 from network import NeuralNetwork
+from optimizers import SGD
 from layers import DenseLayer
 from activations import ReLU, sigmoid
 from losses import MSEloss
@@ -41,6 +42,8 @@ loss_fn = MSEloss()
 epochs = 5000
 learning_rate = 0.05
 
+sgd = SGD(learning_rate)
+
 for i in range(epochs):
 
     prediction = network.forward(x_train)
@@ -51,7 +54,7 @@ for i in range(epochs):
 
     network.backward(dloss)
 
-    network.step(learning_rate)
+    sgd.step(network.layers)
 
     if i % 500 == 0:
         print(f"Epoch {i}: Loss = {loss:.6f}")

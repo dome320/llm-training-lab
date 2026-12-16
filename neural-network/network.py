@@ -17,12 +17,6 @@ class NeuralNetwork:
         for layer in reversed(self.layers):
             x = layer.backward(x)
 
-    def step(self, learning_rate):
-        for layer in self.layers:
-            if isinstance(layer, DenseLayer):
-                layer.weights -= learning_rate * layer.Gw
-                layer.bias -= learning_rate * layer.Gb
-
 
 
 

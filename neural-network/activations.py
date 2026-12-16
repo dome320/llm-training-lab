@@ -34,3 +34,13 @@ class tanh():
     def tanh_derivative(self, x):
         return 1 - self.forward(x)**2
 
+
+class Softmax():
+    def forward(self, x):
+        output = x.copy()
+        m = np.max(x, axis=1, keepdims=True)
+        output -= m
+        output = np.exp(output)
+        return output / np.sum(output, axis=1, keepdims=True)
+    
+
